@@ -1,0 +1,10 @@
+.home_page {
+  width: 100%;
+  min-height: 100%;
+  padding: 16px 5%;
+}
+
+.home_page h1 {
+  color: #111827;
+  font-size: 2rem;
+}
