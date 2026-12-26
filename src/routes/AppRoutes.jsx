@@ -8,6 +8,9 @@ import ProductDetails from "../pages/ProductDetails";
 import About from "../pages/About";
 import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
+import Counter from "../pages/Counter";
+import Test from "../pages/Test";
+
 
 const AppRoutes = () => {
     return (
@@ -18,6 +21,8 @@ const AppRoutes = () => {
                 <Route path="/about" element={<About />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
+                <Route path="/counter" element={<Counter />} />
+                <Route path="/test" element={<Test />} />
                 <Route
                     path="/products/:productId"
                     element={<ProductDetails />}

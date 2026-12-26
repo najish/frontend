@@ -1,4 +1,6 @@
 import './Footer.css'
+import { Link } from 'react-router';
+
 const Footer = () => {
     return (
         <footer className="footer">
@@ -8,9 +10,9 @@ const Footer = () => {
                 <a href="tel:+10000000000">+1 (000) 000-0000</a>
             </div>
 
-            <a className="footer-brand" href="/" aria-label="Brand home">
-                Brand
-            </a>
+            <Link className="footer-brand" to="/" aria-label="SmartCart home">
+                <img src="/logo.svg" alt="SmartCart" />
+            </Link>
 
             <div className="footer-section footer-social">
                 <h2>Follow us</h2>
@@ -19,7 +21,7 @@ const Footer = () => {
                 <a href="https://x.com">X</a>
             </div>
 
-            <p className="footer-copyright">© {new Date().getFullYear()} Brand. All rights reserved.</p>
+            <p className="footer-copyright">© {new Date().getFullYear()} SmartCart. All rights reserved.</p>
         </footer>
     );
 };

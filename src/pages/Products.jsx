@@ -1,30 +1,24 @@
 
-import { useState } from "react";
 import { Link } from "react-router";
+import { useDispatch, useSelector } from "react-redux";
+import { addToCart } from "../features/cart/cartSlice";
 import products from "../data/products.json";
 import "./Products.css";
 
 const DEFAULT_IMAGE = "/images/product-placeholder.svg";
 
 const Products = () => {
-    const [cart, setCart] = useState([]);
+    const dispatch = useDispatch();
+    const totalItems = useSelector((state) => state.cart.totalItems);
 
     const handleAddToCart = (product) => {
-        setCart((previousCart) => {
-            const existingProduct = previousCart.find(
-                (item) => item.id === product.id
-            );
-
-            if (existingProduct) {
-                return previousCart.map((item) =>
-                    item.id === product.id
-                        ? { ...item, quantity: item.quantity + 1 }
-                        : item
-                );
-            }
-
-            return [...previousCart, { ...product, quantity: 1 }];
-        });
+        dispatch(addToCart({
+            productId: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            quantity: 1,
+        }));
     };
 
     const handleBuyNow = (product) => {
@@ -43,6 +37,10 @@ const Products = () => {
 
     return (
         <section className="products-container">
+            <header className="products-header">
+                <div><h1>Products</h1></div>
+                <span className="cart-count" aria-live="polite">Cart: {totalItems}</span>
+            </header>
 
             <div className="products-grid">
                 {products.map((product) => (

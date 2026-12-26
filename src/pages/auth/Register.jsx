@@ -1,15 +1,20 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import AuthInput from "../../components/auth/AuthInput";
 import { registerSchema } from "../../validations/authSchema";
+import { register as registerAccount } from "../../features/auth/authSlice";
 import "./Auth.css";
 
 const Register = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [submitError, setSubmitError] = useState("");
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
 
     const {
         register,
@@ -20,11 +25,15 @@ const Register = () => {
     });
 
     const onSubmit = async (data) => {
-        const { confirmPassword, ...registerData } = data;
-
-        console.log("Registration data:", registerData);
-
-        // Registration API integration will go here.
+        setSubmitError("");
+        try {
+            const registerData = { ...data };
+            delete registerData.confirmPassword;
+            await dispatch(registerAccount(registerData)).unwrap();
+            navigate("/");
+        } catch (error) {
+            setSubmitError(typeof error === "string" ? error : "Registration failed. Please try again.");
+        }
     };
 
     return (
@@ -36,6 +45,7 @@ const Register = () => {
                 </div>
 
                 <form onSubmit={handleSubmit(onSubmit)}>
+                    {submitError && <p className="auth-submit-message error" role="alert">{submitError}</p>}
                     <AuthInput
                         label="Full Name"
                         placeholder="Enter your full name"

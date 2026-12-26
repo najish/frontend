@@ -1,16 +1,38 @@
-# React + Vite
+# Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19 and Vite storefront frontend.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+Vite reads `VITE_API_URL` from `.env.development` for the local server. Set it to the backend API base URL, including `/api`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Environment builds
 
-## Expanding the ESLint configuration
+Environment files are provided for `development`, `uat`, `qa`, `stage`, and `prod`. Set the matching API URL in each file before building; the non-development URLs are examples and must be replaced with the actual environment endpoints.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```sh
+npm run build          # prod mode, reads .env.prod
+npm run build:uat
+npm run build:qa
+npm run build:stage
+npm run build:prod
+```
+
+`npm run build` and `npm run build:prod` load `.env.prod` explicitly.
+
+## Quality checks
+
+```sh
+npm test
+npm run lint
+npm run build
+```
+
+## GitHub Actions
+
+`.github/workflows/frontend.yml` runs unit tests and ESLint for pushes and pull requests to `main` and `develop`, then builds and uploads artifacts for development, UAT, QA, stage, and prod. Add repository Actions variables named `VITE_API_URL_DEVELOPMENT`, `VITE_API_URL_UAT`, `VITE_API_URL_QA`, `VITE_API_URL_STAGE`, and `VITE_API_URL_PROD` to override the example URLs in the matching `.env.*` file. The workflow currently delivers build artifacts; the deployment step depends on the hosting platform.

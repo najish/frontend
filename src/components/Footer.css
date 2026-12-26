@@ -31,9 +31,14 @@
 }
 
 .footer-brand {
-  color: #111827 !important;
-  font-size: 1.25rem;
-  font-weight: 700;
+  display: block;
+  width: min(190px, 42vw);
+}
+
+.footer-brand img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
 }
 
 .footer-social {
@@ -64,4 +69,10 @@
   .footer-social {
     justify-self: end;
   }
+}
+
+@media (max-width: 360px) {
+  .footer { grid-template-columns: 1fr; }
+  .footer-brand { grid-column: 1; }
+  .footer-social { justify-self: start; }
 }

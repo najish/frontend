@@ -1,14 +1,18 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import AuthInput from "../../components/auth/AuthInput";
 import { loginSchema } from "../../validations/authSchema";
+import { login } from "../../features/auth/authSlice";
 import "./Auth.css";
-
 const Login = () => {
     const [showPassword, setShowPassword] = useState(false);
+    const [submitError, setSubmitError] = useState("");
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
 
     const {
         register,
@@ -19,10 +23,18 @@ const Login = () => {
     });
 
     const onSubmit = async (data) => {
-        console.log("Login data:", data);
-
-        // API integration will go here.
+        setSubmitError("");
+        try {
+            await dispatch(login({
+                email: data.email,
+                password: data.password,
+            })).unwrap();
+            navigate("/");
+        } catch (error) {
+            setSubmitError(typeof error === "string" ? error : "Login failed. Please try again.");
+        }
     };
+
 
     return (
         <div className="auth-page">
@@ -33,6 +45,7 @@ const Login = () => {
                 </div>
 
                 <form onSubmit={handleSubmit(onSubmit)}>
+                    {submitError && <p className="auth-submit-message error" role="alert">{submitError}</p>}
                     <AuthInput
                         label="Email Address"
                         type="email"

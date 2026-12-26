@@ -1,3 +1,4 @@
+import { useId } from "react";
 import "./AuthInput.css";
 
 const AuthInput = ({
@@ -8,12 +9,14 @@ const AuthInput = ({
     error,
     rightElement,
 }) => {
+    const inputId = useId();
     return (
         <div className="auth-input-group">
-            <label className="auth-label">{label}</label>
+            <label className="auth-label" htmlFor={inputId}>{label}</label>
 
             <div className="auth-input-wrapper">
                 <input
+                    id={inputId}
                     type={type}
                     placeholder={placeholder}
                     className={`auth-input ${error ? "input-error" : ""}`}

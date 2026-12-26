@@ -1,0 +1,92 @@
+name: Frontend CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+    tags: ["v*"]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Tests and lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Run ESLint
+        run: npm run lint
+
+  build:
+    name: Build ${{ matrix.label }}
+    needs: quality
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: development
+            label: Development
+            api_variable: VITE_API_URL_DEVELOPMENT
+          - mode: uat
+            label: UAT
+            api_variable: VITE_API_URL_UAT
+          - mode: qa
+            label: QA
+            api_variable: VITE_API_URL_QA
+          - mode: stage
+            label: Stage
+            api_variable: VITE_API_URL_STAGE
+          - mode: prod
+            label: Production
+            api_variable: VITE_API_URL_PROD
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build ${{ matrix.label }} bundle
+        env:
+          VITE_API_URL_OVERRIDE: ${{ vars[matrix.api_variable] }}
+        run: |
+          if [ -n "$VITE_API_URL_OVERRIDE" ]; then
+            export VITE_API_URL="$VITE_API_URL_OVERRIDE"
+          fi
+          npx vite build --mode "${{ matrix.mode }}"
+
+      - name: Upload ${{ matrix.label }} build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-${{ matrix.mode }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14

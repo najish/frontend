@@ -39,6 +39,25 @@
     gap: 20px;
 }
 
+.auth-submit-message {
+    margin: 0;
+    padding: 11px 13px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.auth-submit-message.success {
+    color: #166534;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+.auth-submit-message.error {
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
 .auth-options {
     display: flex;
     align-items: center;
