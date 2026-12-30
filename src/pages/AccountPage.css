@@ -1,0 +1,40 @@
+.account-page {
+  width: min(100% - 32px, 760px);
+  min-height: 55vh;
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.account-page h1 {
+  margin-bottom: 20px;
+  color: #111827;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+}
+
+.account-page p,
+.account-page dd {
+  color: #4b5563;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.account-page dl {
+  display: grid;
+  gap: 12px;
+}
+
+.account-page dl div {
+  display: grid;
+  grid-template-columns: minmax(90px, 140px) minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.account-page dt { color: #6b7280; }
+.account-page dd { margin: 0; }
+
+@media (max-width: 480px) {
+  .account-page { padding: 32px 0; }
+  .account-page dl div { grid-template-columns: 1fr; gap: 4px; }
+}

@@ -1,4 +1,5 @@
 import './Header.css';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 
 import { useSelector, useDispatch } from 'react-redux';
@@ -17,6 +18,7 @@ const Header = () => {
     const user = useSelector(
         (state) => state.auth.customer
     );
+    const [accountMenuOpen, setAccountMenuOpen] = useState(false);
 
     // Logout handler
     const handleLogout = () => {
@@ -74,24 +76,52 @@ const Header = () => {
                 </a>
 
                 {isAuthenticated ? (
-
-                    <>
-                        <span className="account-user" aria-label={`Signed in as ${user?.fullName || user?.email || 'User'}`}>
-                            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <div
+                        className={`account-menu ${accountMenuOpen ? 'is-open' : ''}`}
+                        onMouseEnter={() => setAccountMenuOpen(true)}
+                        onMouseLeave={() => setAccountMenuOpen(false)}
+                        onFocus={() => setAccountMenuOpen(true)}
+                        onKeyDown={(event) => {
+                            if (event.key === 'Escape') setAccountMenuOpen(false);
+                        }}
+                    >
+                        <button
+                            className="account-menu-trigger"
+                            type="button"
+                            aria-label={`Account menu for ${user?.fullName || user?.email || 'user'}`}
+                            aria-haspopup="menu"
+                            aria-expanded={accountMenuOpen}
+                            onClick={() => setAccountMenuOpen(true)}
+                        >
+                            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                                 <circle cx="12" cy="8" r="4" />
                                 <path d="M4 21a8 8 0 0 1 16 0" />
                             </svg>
-                            <span>{user?.fullName || user?.email || 'Account'}</span>
-                        </span>
-
-                        <button
-                            type="button"
-                            onClick={handleLogout}
-                        >
-                            Logout
+                            <span className="account-menu-name">{user?.fullName || user?.email || 'Account'}</span>
+                            <svg className="account-menu-chevron" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8">
+                                <path d="m3 6 5 5 5-5" />
+                            </svg>
                         </button>
-                    </>
 
+                        <div className="account-menu-panel" role="menu" aria-label="Account options">
+                            <div className="account-menu-summary">
+                                <strong>{user?.fullName || 'Your account'}</strong>
+                                {user?.email && <span>{user.email}</span>}
+                            </div>
+                            <Link role="menuitem" to="/profile" onClick={() => setAccountMenuOpen(false)}>Profile</Link>
+                            <Link role="menuitem" to="/settings" onClick={() => setAccountMenuOpen(false)}>Settings</Link>
+                            <button
+                                role="menuitem"
+                                type="button"
+                                onClick={() => {
+                                    setAccountMenuOpen(false);
+                                    handleLogout();
+                                }}
+                            >
+                                Logout
+                            </button>
+                        </div>
+                    </div>
                 ) : (
 
                     <>
