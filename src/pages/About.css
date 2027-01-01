@@ -1,0 +1,471 @@
+
+.about-page {
+    width: 100%;
+    background: #ffffff;
+    color: #172033;
+    overflow: hidden;
+}
+
+/* ================= HERO ================= */
+
+.about-hero {
+    min-height: 490px;
+    padding: 75px max(7%, calc((100% - 1200px) / 2));
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 50px;
+    background: linear-gradient(135deg, #f0fdfa, #ffffff);
+}
+
+.about-hero-content {
+    max-width: 620px;
+}
+
+.about-eyebrow,
+.about-section-label {
+    display: inline-block;
+    color: #0d9488;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.about-hero h1 {
+    font-size: clamp(36px, 5vw, 57px);
+    line-height: 1.15;
+    font-weight: 800;
+    margin-bottom: 22px;
+    color: #172033;
+}
+
+.about-hero h1 span,
+.about-story-content h2 span,
+.about-section-heading h2 span,
+.about-experience-content h2 span {
+    color: #0d9488;
+}
+
+.about-hero-content > p {
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 30px;
+}
+
+.about-hero-btn,
+.about-experience-btn,
+.about-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    background: #0d9488;
+    color: white;
+    padding: 14px 23px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.about-hero-btn:hover,
+.about-experience-btn:hover,
+.about-cta-btn:hover {
+    background: #0f766e;
+    transform: translateY(-3px);
+}
+
+/* Hero Visual */
+
+.about-hero-visual {
+    min-height: 320px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-visual-circle {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #0d9488, #115e59);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 100px;
+    box-shadow: 0 25px 60px rgba(13, 148, 136, 0.2);
+}
+
+.about-floating-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 15px 18px;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.1);
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.about-floating-card svg {
+    color: #0d9488;
+    font-size: 19px;
+}
+
+.card-top {
+    top: 35px;
+    right: 0;
+}
+
+.card-bottom {
+    bottom: 35px;
+    left: 0;
+}
+
+/* ================= STORY ================= */
+
+.about-story {
+    max-width: 1200px;
+    margin: auto;
+    padding: 100px 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+}
+
+.about-story-visual {
+    min-height: 360px;
+    background: linear-gradient(145deg, #ccfbf1, #f0fdfa);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.about-story-box {
+    background: white;
+    border-radius: 15px;
+    width: 100%;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.07);
+    text-align: center;
+    padding: 25px;
+}
+
+.about-story-box svg {
+    font-size: 55px;
+    color: #0d9488;
+    margin-bottom: 15px;
+}
+
+.about-story-box > span {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #0d9488;
+}
+
+.about-story-box h2 {
+    margin-top: 15px;
+    font-size: 22px;
+    color: #172033;
+}
+
+.about-story-content h2,
+.about-section-heading h2,
+.about-experience-content h2 {
+    font-size: 34px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    color: #172033;
+}
+
+.about-story-content p,
+.about-experience-content > p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+/* ================= FEATURES ================= */
+
+.about-features-section {
+    background: #f8fafc;
+    padding: 90px 30px;
+}
+
+.about-section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 50px;
+}
+
+.about-section-heading h2 {
+    margin-bottom: 15px;
+}
+
+.about-section-heading > p {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.8;
+}
+
+.about-features-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.about-feature-card {
+    padding: 30px 22px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+}
+
+.about-feature-card:hover {
+    transform: translateY(-7px);
+    border-color: #99f6e4;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.about-feature-icon {
+    width: 52px;
+    height: 52px;
+    background: #ccfbf1;
+    color: #0d9488;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.about-feature-card h3 {
+    font-size: 16px;
+    color: #172033;
+    margin-bottom: 12px;
+}
+
+.about-feature-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #64748b;
+}
+
+/* ================= EXPERIENCE ================= */
+
+.about-experience {
+    max-width: 1200px;
+    margin: auto;
+    padding: 100px 30px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 80px;
+}
+
+.about-experience-content h2 {
+    margin-bottom: 18px;
+}
+
+.about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+    margin: 28px 0;
+}
+
+.about-highlight {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.about-highlight svg {
+    flex-shrink: 0;
+    color: #0d9488;
+    font-size: 17px;
+}
+
+.about-experience-visual {
+    min-height: 320px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #0d9488, #115e59);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    text-align: center;
+    color: white;
+}
+
+.about-experience-icon {
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    margin-bottom: 25px;
+}
+
+.about-experience-visual h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.about-experience-visual p {
+    font-size: 14px;
+    color: #ccfbf1;
+}
+
+/* ================= CTA ================= */
+
+.about-cta {
+    max-width: 1200px;
+    margin: 0 auto 70px;
+    padding: 45px 50px;
+    border-radius: 16px;
+    background: #f0fdfa;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.about-cta h2 {
+    font-size: 27px;
+    color: #172033;
+    margin-bottom: 10px;
+}
+
+.about-cta p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+    .about-hero {
+        grid-template-columns: 1fr 0.8fr;
+        padding: 60px 30px;
+    }
+
+    .about-story,
+    .about-experience {
+        gap: 40px;
+    }
+
+    .about-features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-cta {
+        margin-left: 25px;
+        margin-right: 25px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .about-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 60px 22px 40px;
+        gap: 20px;
+    }
+
+    .about-hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .about-hero-visual {
+        min-height: 270px;
+    }
+
+    .about-visual-circle {
+        width: 190px;
+        height: 190px;
+        font-size: 75px;
+    }
+
+    .card-top {
+        right: 0;
+        top: 10px;
+    }
+
+    .card-bottom {
+        left: 0;
+        bottom: 10px;
+    }
+
+    .about-story,
+    .about-experience {
+        grid-template-columns: 1fr;
+        padding: 65px 22px;
+        gap: 35px;
+    }
+
+    .about-story-visual {
+        min-height: 280px;
+    }
+
+    .about-story-content h2,
+    .about-section-heading h2,
+    .about-experience-content h2 {
+        font-size: 28px;
+    }
+
+    .about-features-section {
+        padding: 65px 22px;
+    }
+
+    .about-features-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .about-highlights {
+        grid-template-columns: 1fr;
+    }
+
+    .about-cta {
+        margin: 0 15px 40px;
+        padding: 30px 22px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .about-cta h2 {
+        font-size: 23px;
+    }
+}
