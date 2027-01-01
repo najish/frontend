@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router";
+import { Routes, Route } from "react-router-dom";
 
 import MainLayout from "../layouts/MainLayout";
 
@@ -11,6 +11,7 @@ import Register from "../pages/auth/Register";
 import Counter from "../pages/Counter";
 import Test from "../pages/Test";
 import AccountPage from "../pages/AccountPage";
+import Profile from "../pages/Profile";
 
 
 const AppRoutes = () => {
@@ -24,8 +25,8 @@ const AppRoutes = () => {
                 <Route path="/register" element={<Register />} />
                 <Route path="/counter" element={<Counter />} />
                 <Route path="/test" element={<Test />} />
-                <Route path="/profile" element={<AccountPage page="profile" />} />
-                <Route path="/settings" element={<AccountPage page="settings" />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/settings" element={<Profile />} />
                 <Route
                     path="/products/:productId"
                     element={<ProductDetails />}
